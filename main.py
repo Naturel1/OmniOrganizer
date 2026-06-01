@@ -6,10 +6,6 @@ from PySide6.QtWidgets import QApplication
 from Ui.main_window import MainWindow
 
 
-@Slot()
-def say_hello():
-    print("Button hello Clicked !")
-
 def main():
     app = QApplication(sys.argv)
 
