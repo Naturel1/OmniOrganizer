@@ -1,15 +1,19 @@
 import os
-from flask import Flask, jsonify
+from pathlib import Path
 
-def create_app():
-    app = Flask(__name__)
+from dotenv import load_dotenv
+from flask import Flask
+from flask_migrate import Migrate
+from flask_sqlalchemy import SQLAlchemy
 
-    @app.get("/")
-    def index():
-        return jsonify({"message": "Welcome to OmniOrganizer API", "version": "1.0.0"})
+load_dotenv()
 
-    @app.get("/api/health")
-    def health_check():
-        return jsonify({"status": "ok", "message": "Backend is running"})
+env_path = Path().cwd() / ".env.local"
+if os.path.exists(env_path):
+    load_dotenv(env_path, override=True)
 
-    return app
+app = Flask("app")
+
+db = SQLAlchemy(app)
+migrate = Migrate(app, db)
+
